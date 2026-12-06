@@ -1,5 +1,5 @@
 import { ChangeEvent, useState } from "react";
-import { Github, Search, StickyNote } from "lucide-react";
+import { Github, Search } from "lucide-react";
 import { NewNoteCard } from "./components/new-note-card";
 import { NoteCard } from "./components/note-card";
 
@@ -61,25 +61,25 @@ export function App() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-5 py-10 md:py-14">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-center gap-3">
           <img
-            className="size-11 rounded-xl object-contain"
+            className="size-12 -rotate-6 rounded-md bg-yellow-200 object-contain p-1 shadow-md shadow-stone-900/15"
             src="https://i.imgur.com/zF0i72a.png"
             alt=""
           />
           <div>
-            <h1 className="text-lg font-semibold tracking-tight text-slate-50">
+            <h1 className="font-script text-5xl font-bold leading-none text-stone-800">
               expert notes
             </h1>
-            <p className="text-xs text-slate-400">
-              Suas ideias, em texto ou áudio
+            <p className="mt-1 font-hand text-sm text-stone-500">
+              suas ideias, em texto ou áudio
             </p>
           </div>
         </div>
 
-        <span className="rounded-full border border-slate-700/70 bg-slate-800/60 px-3 py-1 text-xs font-medium text-slate-300">
-          {noteCountLabel}
+        <span className="rotate-2 rounded-sm bg-pink-200 px-3 py-1 font-hand text-sm text-pink-950 shadow-sm shadow-stone-900/10">
+          {noteCountLabel} no mural
         </span>
       </header>
 
@@ -88,20 +88,20 @@ export function App() {
         role="search"
         onSubmit={(event) => event.preventDefault()}
       >
-        <label className="group flex items-center gap-3 rounded-2xl border border-slate-700/60 bg-slate-800/40 px-5 py-4 transition focus-within:border-lime-400/60 focus-within:bg-slate-800/70 focus-within:ring-4 focus-within:ring-lime-400/10">
-          <Search className="size-6 shrink-0 text-slate-500 transition-colors group-focus-within:text-lime-400" />
+        <label className="group flex items-center gap-3 border-b-2 border-dashed border-stone-400/70 pb-2 transition-colors focus-within:border-amber-500">
+          <Search className="size-6 shrink-0 text-stone-400 transition-colors group-focus-within:text-amber-600" />
           <input
             type="text"
             placeholder="Busque em suas notas..."
             aria-label="Buscar notas"
-            className="w-full bg-transparent text-xl font-medium tracking-tight text-slate-100 outline-none placeholder:text-slate-500 md:text-2xl"
+            className="w-full bg-transparent font-hand text-2xl text-stone-800 outline-none placeholder:text-stone-400 md:text-3xl"
             onChange={handleSearch}
             value={search}
           />
         </label>
       </form>
 
-      <main className="mt-8 grid auto-rows-[250px] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <main className="mt-12 grid auto-rows-[250px] grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         <NewNoteCard onNoteCreated={onNoteCreated} />
 
         {filteredNotes.map((note, index) => (
@@ -114,22 +114,24 @@ export function App() {
         ))}
 
         {search !== "" && filteredNotes.length === 0 && (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-700 p-6 text-center md:col-span-1 lg:col-span-2">
-            <StickyNote className="size-8 text-slate-600" />
-            <p className="text-sm text-slate-400">
-              Nenhuma nota encontrada para{" "}
-              <span className="font-medium text-slate-200">"{search}"</span>
+          <div className="flex items-center justify-center p-6 text-center sm:col-span-1 lg:col-span-2">
+            <p className="font-hand text-xl text-stone-500">
+              Nenhuma nota com{" "}
+              <span className="bg-yellow-200/80 px-1 text-stone-800">
+                "{search}"
+              </span>{" "}
+              por aqui...
             </p>
           </div>
         )}
       </main>
 
-      <footer className="mt-auto pt-16 text-center text-sm text-slate-500">
+      <footer className="mt-auto pt-20 text-center">
         <a
           href="https://github.com/fabyolafc"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors hover:bg-slate-800/60 hover:text-slate-200"
+          className="inline-flex items-center gap-2 font-hand text-base text-stone-500 transition-colors hover:text-stone-800"
         >
           <Github className="size-4" />
           &copy; Fabyola Campos

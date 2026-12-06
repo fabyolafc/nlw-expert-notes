@@ -8,6 +8,6 @@ import { Toaster } from "sonner";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
-    <Toaster richColors theme="dark" position="bottom-right" />
+    <Toaster richColors theme="light" position="bottom-right" />
   </React.StrictMode>
 );

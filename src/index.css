@@ -4,34 +4,48 @@
 
 @layer base {
   body {
-    background-color: #0b1120;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(163, 230, 53, 0.12), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(56, 189, 248, 0.08), transparent);
-    background-attachment: fixed;
     min-height: 100vh;
+    background-color: #f4ecd8;
+    /* papel com pontinhos, como um caderno pontilhado */
+    background-image: radial-gradient(rgba(120, 90, 50, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
   ::selection {
-    background: rgba(163, 230, 53, 0.35);
+    background: rgba(250, 204, 21, 0.45);
   }
 }
 
 @layer components {
+  /* folha de caderno pautada com margem vermelha */
+  .notebook-paper {
+    background-color: #fffdf6;
+    background-image:
+      linear-gradient(to right, transparent 3.25rem, rgba(239, 68, 68, 0.45) 3.25rem,
+        rgba(239, 68, 68, 0.45) calc(3.25rem + 1px), transparent calc(3.25rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 31px,
+        rgba(59, 130, 246, 0.22) 31px, rgba(59, 130, 246, 0.22) 32px);
+    background-position: 0 0, 0 4.5rem;
+  }
+
+  .tape {
+    @apply pointer-events-none absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-2 shadow-sm backdrop-blur-[1px];
+  }
+
   .dialog-overlay {
-    @apply fixed inset-0 bg-black/60 backdrop-blur-sm data-[state=open]:animate-overlay-in;
+    @apply fixed inset-0 bg-stone-900/40 backdrop-blur-[2px] data-[state=open]:animate-overlay-in;
   }
 
   .dialog-content {
-    @apply fixed inset-0 flex w-full flex-col overflow-hidden bg-slate-800 outline-none
+    @apply notebook-paper fixed inset-0 flex w-full flex-col overflow-hidden text-stone-800 outline-none
       data-[state=open]:animate-sheet-in
-      md:inset-auto md:left-1/2 md:top-1/2 md:h-[60vh] md:max-w-[640px]
-      md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-2xl md:border md:border-slate-700/60
-      md:shadow-2xl md:shadow-black/50 md:data-[state=open]:animate-content-in;
+      md:inset-auto md:left-1/2 md:top-1/2 md:h-[65vh] md:max-w-[640px]
+      md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-sm
+      md:shadow-[0_25px_50px_-12px_rgba(60,40,10,0.45)] md:data-[state=open]:animate-content-in;
   }
 
   .dialog-close {
-    @apply absolute right-3 top-3 rounded-full p-1.5 text-slate-400 transition-colors
-      hover:bg-slate-700 hover:text-slate-100 focus-visible:ring-2 focus-visible:ring-lime-400 outline-none;
+    @apply absolute right-3 top-3 z-10 rounded-full p-1.5 text-stone-400 transition-colors
+      hover:bg-stone-200/70 hover:text-stone-700 focus-visible:ring-2 focus-visible:ring-amber-500 outline-none;
   }
 }

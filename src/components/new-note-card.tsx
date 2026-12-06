@@ -41,7 +41,7 @@ export function NewNoteCard({ onNoteCreated }: NewNoteProps) {
     setContent("");
     setShouldShowOnboarding(true);
 
-    toast.success("Nota criada com sucesso!");
+    toast.success("Nota colada no mural!");
   }
 
   function handleStartRecording() {
@@ -86,21 +86,18 @@ export function NewNoteCard({ onNoteCreated }: NewNoteProps) {
 
   return (
     <Dialog.Root>
-      <Dialog.Trigger className="group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-lime-400/20 bg-gradient-to-br from-lime-400/[0.12] via-slate-800/80 to-slate-800/60 p-5 text-left outline-none transition duration-200 hover:-translate-y-0.5 hover:border-lime-400/40 hover:shadow-xl hover:shadow-lime-950/40 focus-visible:ring-2 focus-visible:ring-lime-400">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-lime-400 text-lime-950 shadow-lg shadow-lime-400/20 transition-transform duration-200 group-hover:rotate-90">
-          <Plus className="size-5" strokeWidth={2.5} />
+      <Dialog.Trigger className="group relative flex flex-col items-center justify-center gap-3 rounded-sm border-2 border-dashed border-stone-400/70 bg-white/40 p-5 text-center outline-none transition duration-200 hover:border-amber-500 hover:bg-white/70 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4ecd8]">
+        <span className="flex size-14 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow-md shadow-amber-900/20 transition-transform duration-200 group-hover:rotate-90 group-hover:scale-110">
+          <Plus className="size-7" strokeWidth={2.5} />
         </span>
 
-        <span className="mt-2 text-base font-semibold text-slate-50">
-          Adicionar nota
+        <span className="font-script text-3xl font-bold text-stone-800">
+          Nova nota
         </span>
 
-        <p className="text-sm leading-6 text-slate-400">
-          Grave uma nota em áudio que será convertida para texto
-          automaticamente.
+        <p className="max-w-[16rem] font-hand text-sm leading-5 text-stone-500">
+          Escreva ou grave em áudio, e a gente transforma em texto pra você.
         </p>
-
-        <Mic className="pointer-events-none absolute -bottom-6 -right-6 size-32 text-lime-400/[0.06] transition-colors group-hover:text-lime-400/10" />
       </Dialog.Trigger>
 
       <Dialog.Portal>
@@ -111,42 +108,34 @@ export function NewNoteCard({ onNoteCreated }: NewNoteProps) {
           </Dialog.Close>
 
           <form className="flex flex-1 flex-col" onSubmit={handleSaveNote}>
-            <div className="flex flex-1 flex-col gap-4 p-6">
-              <Dialog.Title className="text-base font-semibold text-slate-50">
-                Adicionar nota
+            <div className="flex flex-1 flex-col pl-16 pr-6">
+              <Dialog.Title className="flex h-[4.5rem] items-end pb-1 font-script text-3xl font-bold text-stone-800">
+                Nova nota
               </Dialog.Title>
 
               {shouldShowOnboarding ? (
-                <div className="flex flex-1 flex-col justify-center gap-4">
-                  <Dialog.Description className="text-center text-sm text-slate-400">
-                    Como você quer criar sua nota?
+                <div className="flex flex-1 flex-col justify-center gap-5 pb-6">
+                  <Dialog.Description className="font-hand text-lg text-stone-500">
+                    Como você quer anotar?
                   </Dialog.Description>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={handleStartRecording}
-                      className="group flex flex-col items-center gap-3 rounded-xl border border-slate-700 bg-slate-900/40 p-6 outline-none transition hover:border-lime-400/50 hover:bg-lime-400/5 focus-visible:ring-2 focus-visible:ring-lime-400"
+                      className="group flex -rotate-1 flex-col items-center gap-2 rounded-sm bg-pink-200 p-6 text-pink-950 shadow-[0_8px_16px_-6px_rgba(60,40,10,0.35)] outline-none transition hover:rotate-0 hover:scale-105 focus-visible:ring-2 focus-visible:ring-amber-500"
                     >
-                      <span className="flex size-12 items-center justify-center rounded-full bg-lime-400/10 text-lime-400 transition group-hover:bg-lime-400 group-hover:text-lime-950">
-                        <Mic className="size-6" />
-                      </span>
-                      <span className="text-sm font-medium text-slate-200">
-                        Gravar em áudio
-                      </span>
+                      <Mic className="size-8" />
+                      <span className="font-hand text-lg">Gravar em áudio</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleStartEditor}
-                      className="group flex flex-col items-center gap-3 rounded-xl border border-slate-700 bg-slate-900/40 p-6 outline-none transition hover:border-sky-400/50 hover:bg-sky-400/5 focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="group flex rotate-1 flex-col items-center gap-2 rounded-sm bg-sky-200 p-6 text-sky-950 shadow-[0_8px_16px_-6px_rgba(60,40,10,0.35)] outline-none transition hover:rotate-0 hover:scale-105 focus-visible:ring-2 focus-visible:ring-amber-500"
                     >
-                      <span className="flex size-12 items-center justify-center rounded-full bg-sky-400/10 text-sky-400 transition group-hover:bg-sky-400 group-hover:text-sky-950">
-                        <PencilLine className="size-6" />
-                      </span>
-                      <span className="text-sm font-medium text-slate-200">
-                        Escrever texto
-                      </span>
+                      <PencilLine className="size-8" />
+                      <span className="font-hand text-lg">Escrever texto</span>
                     </button>
                   </div>
                 </div>
@@ -154,9 +143,9 @@ export function NewNoteCard({ onNoteCreated }: NewNoteProps) {
                 <textarea
                   autoFocus
                   placeholder={
-                    isRecording ? "Fale algo..." : "Comece a escrever..."
+                    isRecording ? "Fale algo..." : "Querido diário..."
                   }
-                  className="flex-1 resize-none bg-transparent text-[15px] leading-7 text-slate-200 outline-none placeholder:text-slate-500"
+                  className="flex-1 resize-none bg-transparent font-hand text-xl leading-8 text-stone-800 outline-none placeholder:text-stone-400"
                   onChange={handleContentChanged}
                   value={content}
                 />
@@ -167,22 +156,22 @@ export function NewNoteCard({ onNoteCreated }: NewNoteProps) {
               <button
                 type="button"
                 onClick={handleStopRecording}
-                className="flex w-full items-center justify-center gap-3 border-t border-slate-700/60 bg-slate-900 py-4 text-sm font-medium text-slate-300 outline-none transition-colors hover:text-slate-100"
+                className="flex w-full items-center justify-center gap-3 border-t border-stone-200 bg-stone-800 py-4 font-hand text-lg text-stone-100 outline-none transition-colors hover:bg-stone-900"
               >
                 <span className="relative flex size-3">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-red-500 opacity-75" />
                   <span className="relative inline-flex size-3 rounded-full bg-red-500" />
                 </span>
-                Gravando... clique para interromper
+                Gravando... clique para parar
                 <Square className="size-3.5 fill-current" />
               </button>
             ) : (
               <button
                 type="submit"
                 disabled={content === ""}
-                className="w-full bg-lime-400 py-4 text-center text-sm font-semibold text-lime-950 outline-none transition-colors hover:bg-lime-300 focus-visible:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+                className="w-full bg-amber-400 py-4 text-center font-hand text-lg font-bold text-amber-950 outline-none transition-colors hover:bg-amber-300 focus-visible:bg-amber-300 disabled:cursor-not-allowed disabled:bg-stone-200 disabled:font-normal disabled:text-stone-400"
               >
-                Salvar nota
+                Colar no mural
               </button>
             )}
           </form>
