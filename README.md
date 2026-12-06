@@ -37,6 +37,6 @@ A interface é **responsiva**, o código utiliza tecnologias modernas (como Reac
 ## 🚀 Deploy
 
 O projeto está disponível em:  
-👉 **[https://faby-notes.vercel.app/](https://faby-notes.vercel.app/)**
+👉 **[https://my-nootes.vercel.app](https://my-nootes.vercel.app/)**
 
 
