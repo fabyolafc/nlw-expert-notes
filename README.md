@@ -9,7 +9,7 @@ Aplicativo de anotações desenvolvido durante a imersão **NLW Expert** da Rock
 **MyNotes** é uma aplicação front-end construída com foco em **organização de ideias e anotações rápidas**.  
 A interface é **responsiva**, o código utiliza tecnologias modernas (como ReactJS, TypeScript e TailwindCSS) e foi desenvolvida como parte da **imersão NLW Expert da Rocketseat**.
 
-🔗 **Acesse o projeto:** [Faby Notes](https://faby-notes.vercel.app/)
+🔗 **Acesse o projeto:** [MyNotes](https://my-nootes.vercel.app/)
 
 ---
 
