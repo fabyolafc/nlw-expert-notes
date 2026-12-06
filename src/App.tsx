@@ -70,7 +70,7 @@ export function App() {
           />
           <div>
             <h1 className="font-script text-5xl font-bold leading-none text-stone-800">
-              expert notes
+              MyNotes
             </h1>
             <p className="mt-1 font-hand text-sm text-stone-500">
               suas ideias, em texto ou áudio
