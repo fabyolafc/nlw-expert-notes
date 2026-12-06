@@ -1,3 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0b1120;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(163, 230, 53, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(56, 189, 248, 0.08), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(163, 230, 53, 0.35);
+  }
+}
+
+@layer components {
+  .dialog-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm data-[state=open]:animate-overlay-in;
+  }
+
+  .dialog-content {
+    @apply fixed inset-0 flex w-full flex-col overflow-hidden bg-slate-800 outline-none
+      data-[state=open]:animate-sheet-in
+      md:inset-auto md:left-1/2 md:top-1/2 md:h-[60vh] md:max-w-[640px]
+      md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-2xl md:border md:border-slate-700/60
+      md:shadow-2xl md:shadow-black/50 md:data-[state=open]:animate-content-in;
+  }
+
+  .dialog-close {
+    @apply absolute right-3 top-3 rounded-full p-1.5 text-slate-400 transition-colors
+      hover:bg-slate-700 hover:text-slate-100 focus-visible:ring-2 focus-visible:ring-lime-400 outline-none;
+  }
+}
